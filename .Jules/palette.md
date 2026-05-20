@@ -1,0 +1,3 @@
+## 2024-05-20 - [Semantic HTML for Interactive Elements]
+**Learning:** Using generic `div` or `span` elements with `onClick` handlers for interactive elements like buttons and navigation links significantly hinders keyboard and screen reader accessibility, particularly in React applications.
+**Action:** Consistently use semantic HTML elements such as `<button>` for clickable interactions and `<a href>` for navigation (or `<button>` with routing functions when `<a>` is not appropriate, adding `aria-current="page"` when appropriate). Ensure to include `focus-visible:` classes to provide clear visual feedback to keyboard users.
