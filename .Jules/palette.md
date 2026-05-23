@@ -1,0 +1,3 @@
+## 2024-05-23 - Accessible Search Bars
+**Learning:** This application uses composite search bar patterns where an `<input>` is styled to appear seamless within a parent `<div>` container holding a decorative icon. This pattern lacks inherent keyboard focus styling and screen reader context for the composite as a whole.
+**Action:** When working with composite inputs, use `focus-within:ring-2 focus-within:ring-[color]` on the parent container to provide visual keyboard accessibility. Ensure the `<input>` element has an explicit `aria-label` matching its placeholder purpose, and apply `aria-hidden="true"` to decorative icons to prevent screen readers from announcing them unnecessarily.

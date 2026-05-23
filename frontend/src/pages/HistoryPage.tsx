@@ -284,11 +284,12 @@ export default function HistoryPage() {
           <div className="flex flex-col md:flex-row gap-3 md:gap-2 flex-wrap items-stretch md:items-center">
 
             {/* Search */}
-            <div className="flex items-center gap-2 bg-[#F5F2EE] border border-[#E2DDD8] rounded-md px-3 py-1.5 w-full md:w-[180px] shrink-0">
-              <span className="text-[#5C5245] text-sm">⌕</span>
+            <div className="flex items-center gap-2 bg-[#F5F2EE] border border-[#E2DDD8] rounded-md px-3 py-1.5 w-full md:w-[180px] shrink-0 focus-within:ring-2 focus-within:ring-ink/20 transition-shadow">
+              <span className="text-[#5C5245] text-sm" aria-hidden="true">⌕</span>
               <input
                 type="text"
                 placeholder="Search constituency…"
+                aria-label="Search constituency"
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
                 className="border-none bg-transparent outline-none font-sans text-[12px] text-[#1A1611] w-full"
