@@ -1,0 +1,4 @@
+
+## 2024-05-24 - Semantic Global Navigation
+**Learning:** React components frequently implement top-level navigation, pill filters, and branding elements using standard `<div>` or `<span>` tags coupled with `onClick` handlers. While this functions visually, it completely breaks keyboard accessibility and screen-reader semantics. Creating a dynamic wrapper component (`const Wrapper = isInteractive ? 'button' : 'div'`) allows filtering logic to gracefully degrade non-interactive elements without duplicating markup.
+**Action:** When auditing or building navigation headers, ensure all interactive targets (links, toggles, pills) use explicit `<button>` or `<a>` elements, omit `type="button"` and `aria-label` when degrading to a `div`, and apply explicit `focus-visible:` utility classes to restore native keyboard focus indicators lost by custom styling.
