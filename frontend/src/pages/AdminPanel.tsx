@@ -458,11 +458,12 @@ function AdminPanel() {
           </button>
 
           {/* Search */}
-          <div className="ml-auto flex items-center gap-2 bg-[#0f1117] border border-[#2a2d3a] rounded-xl px-3 py-2 min-w-[240px]">
-            <span className="text-[#555]">⌕</span>
+          <div className="ml-auto flex items-center gap-2 bg-[#0f1117] border border-[#2a2d3a] rounded-xl px-3 py-2 min-w-[240px] focus-within:ring-2 focus-within:ring-[#4f8eff] focus-within:border-transparent transition-all">
+            <span className="text-[#555]" aria-hidden="true">⌕</span>
             <input
               type="text"
               placeholder="Search constituency..."
+              aria-label="Search constituency"
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
               className="bg-transparent border-none outline-none w-full text-sm text-white placeholder-[#555]"
