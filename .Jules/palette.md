@@ -1,0 +1,3 @@
+## 2024-05-28 - Composite Search Bar Accessibility
+**Learning:** Composite UI elements like search bars (where an icon and input are wrapped in a container) often lack clear focus states and ARIA labeling. If the focus outline is only on the inner input but the visual bounds are defined by the parent wrapper, it creates a disconnected or hard-to-see focus experience for keyboard users. Furthermore, decorative icons often confuse screen readers if not hidden.
+**Action:** When building composite inputs, use Tailwind's `focus-within:` utility on the parent container to show a unified focus state (e.g., `focus-within:ring-2`). Ensure the inner `<input>` has an explicit `aria-label`, and hide any decorative visual-only icons with `aria-hidden="true"`.
