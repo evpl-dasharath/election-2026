@@ -1,0 +1,3 @@
+## 2025-02-24 - [Semantic Tags]
+**Learning:** Found `<div onClick={...}>` and `<span onClick={...}>` used for interactive elements like the logo, alliance pills, and navigation items. These lack built-in accessibility features such as keyboard focus and screen reader announcements.
+**Action:** Replaced these tags with `<button>` for interactive elements and conditionally added `type="button"` and `focus-visible:` Tailwind classes for focus states. This ensures keyboard users can navigate to and activate these elements, while non-interactive elements remain `<div>`s.
