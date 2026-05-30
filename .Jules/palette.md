@@ -1,0 +1,3 @@
+## 2023-10-27 - Accessible Composite Inputs
+**Learning:** When building composite UI elements like search bars (where an input field is wrapped in a styled `div` container alongside decorative icons), keyboard focus states are often lost or hard to see because the inner `<input>`'s default outline is usually removed (`outline-none`). Screen readers can also be confused if inputs lack explicit labels and decorative icons are read aloud.
+**Action:** Always apply Tailwind's `focus-within:` utility (e.g., `focus-within:ring-2`) to the parent container to show clear visual focus feedback when the inner input is active. Add explicit `aria-label`s to inputs that don't have visible `<label>` text, and apply `aria-hidden="true"` to decorative icons.
