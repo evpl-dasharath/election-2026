@@ -1,0 +1,3 @@
+## 2024-06-03 - Global Header Keyboard Accessibility Improvements
+**Learning:** Top-level navigation items like logos, clickable pills, and nav text links implemented as `div` and `span` elements with `onClick` handlers completely fail keyboard accessibility as they lack native focusability, ARIA attributes, and focus styling.
+**Action:** Always use semantic interactive elements like `<button>` or `<a>` for navigation. When converting legacy components, ensure elements receive focus indicators (e.g. `focus-visible:ring-2`), define `aria-current="page"` for active nav items, and use `aria-label` or explicit text to describe the action.
