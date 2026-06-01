@@ -440,11 +440,12 @@ export default function HomePage() {
             );
           })}
         </div>
-        <div className="flex items-center gap-2 bg-pagebg border border-pageborder rounded-md px-3 py-1.5 shrink-0 w-full md:w-[220px]">
-          <span className="text-ink2 text-sm">⌕</span>
+        <div className="flex items-center gap-2 bg-pagebg border border-pageborder rounded-md px-3 py-1.5 shrink-0 w-full md:w-[220px] focus-within:ring-2 focus-within:ring-ink/20 focus-within:border-ink/40 transition-shadow">
+          <span className="text-ink2 text-sm" aria-hidden="true">⌕</span>
           <input
             type="text"
             placeholder="Search..."
+            aria-label="Search constituencies"
             className="bg-transparent border-none outline-none w-full text-[13px] font-sans text-ink placeholder-ink2"
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
@@ -787,6 +788,8 @@ function ConstituencyCard({
               <button
                 onClick={onPinToggle}
                 title={isPinned ? 'Unpin' : 'Pin this seat'}
+                aria-label={isPinned ? 'Unpin this seat' : 'Pin this seat'}
+                className="focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-1"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -805,7 +808,7 @@ function ConstituencyCard({
                   backdropFilter: 'blur(4px)',
                 }}
               >
-                <span style={{ fontSize: 11 }}>📌</span>
+                <span style={{ fontSize: 11 }} aria-hidden="true">📌</span>
                 {isPinned && <span style={{ fontSize: 9 }}>Pinned</span>}
               </button>
             )}
