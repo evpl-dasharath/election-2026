@@ -1,0 +1,3 @@
+## 2024-05-15 - Composite Search Bar Accessibility
+**Learning:** Composite search bars (an input paired with an icon in a container) often lack clear focus states and semantic labeling. When styling the container to look like the input, the focus outline must be applied to the container itself using `focus-within:`, and screen readers need `aria-label` on the input and `aria-hidden` on the decorative icon.
+**Action:** When building composite inputs, always apply `focus-within:ring-2` to the parent container, add explicit `aria-label`s to the inner `<input>`, and mark decorative icons with `aria-hidden="true"`.
