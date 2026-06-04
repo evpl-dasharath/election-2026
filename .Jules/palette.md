@@ -1,0 +1,4 @@
+
+## 2024-06-04 - [Structural Semantic Pattern Fix]
+**Learning:** Found that key navigational components (logo wrapper, navigation menu, alliance pills) used `div` or `span` elements with `onClick` handlers. Screen readers struggle with this, and keyboard navigation bypasses them completely unless configured carefully, breaking a11y standards.
+**Action:** Replaced `div` and `span` with semantic `<button>` elements, maintaining all styling (including custom conditionals like `cursor: default` / `cursor: pointer` logic on alliance pills). Added Tailwind classes `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white` to enable keyboard focus indicators. Added `aria-current="page"` to the active navbar link. This pattern should be consistently applied wherever generic elements are given `onClick` interactivity.
