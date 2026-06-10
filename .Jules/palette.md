@@ -1,0 +1,3 @@
+## 2025-02-14 - Composite Input Accessibility and Focus Visibility
+**Learning:** When building composite inputs (like a search bar with an icon inside a wrapper `div`) where the actual `<input>` has `outline-none`, users navigating by keyboard lose focus visibility because the input itself doesn't show an outline, and the wrapper doesn't receive focus styles automatically. Furthermore, inputs often lack accessible names when placeholder text is treated as the visual label.
+**Action:** Use Tailwind's `focus-within:` utility on the parent container (e.g., `focus-within:ring-1 focus-within:ring-ink focus-within:border-ink`) to visibly indicate focus. Additionally, ensure decorative icons have `aria-hidden="true"` and the input has an explicit `aria-label`.
