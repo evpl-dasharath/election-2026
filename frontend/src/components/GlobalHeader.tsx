@@ -174,13 +174,15 @@ export default function GlobalHeader() {
 
         {/* Left: logo + status badge */}
         <div className="flex items-center gap-2 md:gap-2.5 shrink-0 md:w-[200px]">
-          <div
-            className="font-serif text-[15px] md:text-[17px] tracking-tight whitespace-nowrap cursor-pointer hover:text-white/85 transition-colors"
+          <button
+            type="button"
+            className="font-serif text-[15px] md:text-[17px] tracking-tight whitespace-nowrap cursor-pointer hover:text-white/85 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 rounded-sm"
             onClick={() => navigate('/')}
             title="Go to state overview"
+            aria-label="Go to state overview"
           >
             Kerala <span className="text-gold">Elections</span> 2026
-          </div>
+          </button>
           <StatusBadge />
         </div>
 
@@ -189,9 +191,12 @@ export default function GlobalHeader() {
           {allPills.map(({ id, won, lead, share, color }) => {
             const total = won + lead;
             return (
-              <div
+              <button
                 key={id}
+                type="button"
                 onClick={() => handlePillNavigation(id)}
+                disabled={!(id === 'LDF' || id === 'UDF' || id === 'NDA')}
+                className={id === 'LDF' || id === 'UDF' || id === 'NDA' ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50" : ""}
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: 8,
                   background: `${color}18`,
@@ -200,6 +205,7 @@ export default function GlobalHeader() {
                   cursor: id === 'LDF' || id === 'UDF' || id === 'NDA' ? 'pointer' : 'default',
                 }}
                 title={id === 'LDF' || id === 'UDF' || id === 'NDA' ? `Open ${id} alliance page` : undefined}
+                aria-label={id === 'LDF' || id === 'UDF' || id === 'NDA' ? `Open ${id} alliance page` : `${id} summary`}
               >
                 <div style={{ width: 8, height: 8, borderRadius: '50%', background: color, flexShrink: 0 }} />
                 <span style={{ fontSize: 13, fontWeight: 700, color, letterSpacing: 0.5 }}>{id}</span>
@@ -214,7 +220,7 @@ export default function GlobalHeader() {
                     {share.toFixed(1)}%
                   </span>
                 )}
-              </div>
+              </button>
             );
           })}
         </div>
@@ -222,17 +228,19 @@ export default function GlobalHeader() {
         {/* Right: nav + time */}
         <div className="flex items-center justify-end gap-2 md:gap-5 shrink min-w-0 max-w-full order-2 md:order-3">
           {/* Nav — wrap instead of horizontal drag so all links remain reachable */}
-          <div className="flex flex-wrap justify-end gap-x-2 gap-y-1 md:gap-x-4">
+          <nav className="flex flex-wrap justify-end gap-x-2 gap-y-1 md:gap-x-4" aria-label="Main Navigation">
             {navItems.map(({ label, active, onClick }) => (
-              <span
+              <button
                 key={label}
+                type="button"
                 onClick={onClick}
-                className={`text-[10px] md:text-[11px] font-medium cursor-pointer hover:text-white/80 transition-colors whitespace-nowrap ${active ? 'text-white' : 'text-white/45'}`}
+                aria-current={active ? 'page' : undefined}
+                className={`text-[10px] md:text-[11px] font-medium cursor-pointer hover:text-white/80 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 rounded-sm px-1 ${active ? 'text-white' : 'text-white/45'}`}
               >
                 {label}
-              </span>
+              </button>
             ))}
-          </div>
+          </nav>
           <div className="font-mono text-[10px] text-white/35 shrink-0 whitespace-nowrap">
             {time.toLocaleString('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' })} IST
           </div>
