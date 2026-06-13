@@ -1,0 +1,3 @@
+## 2024-06-13 - Keyboard Accessibility for Global Header Navigation
+**Learning:** Interactive elements in the `GlobalHeader` (logo, alliance pills, nav links) were previously implemented using `div` or `span` with `onClick` handlers, which made them inaccessible to keyboard users (no tab focus).
+**Action:** Always use semantic `<button>` or `<a>` tags for interactive elements to ensure they are focusable by default. Additionally, use `aria-current="page"` for active navigation items and apply `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50` (or similar depending on spacing/styling context) to ensure a visible focus state during keyboard navigation without impacting mouse users.
