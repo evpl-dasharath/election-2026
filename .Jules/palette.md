@@ -1,0 +1,3 @@
+## 2024-05-19 - Use Semantic Buttons Over Clickable Divs/Spans
+**Learning:** In the `GlobalHeader` component, key interactive elements like navigation links and clickable alliance summary pills were built using `<div>` and `<span>` tags with `onClick` handlers. This creates poor accessibility as these elements cannot be naturally focused via keyboard navigation, making the app harder to use for keyboard-only users.
+**Action:** Always replace interactive `div` or `span` elements with semantic `<button>` tags when triggering actions. Add Tailwind's `focus-visible:` utilities to ensure distinct visual feedback during keyboard navigation.
