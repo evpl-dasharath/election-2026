@@ -1,0 +1,3 @@
+## 2025-02-27 - Semantic Elements for Interactive Components
+**Learning:** The application uses `div` and `span` with `onClick` handlers for major navigation items (like logo links, alliance pills, and header navs) which strips them from sequential keyboard navigation and screen reader functionality.
+**Action:** Always refactor generic clickable containers into semantic `<button>` or `<a>` elements and apply `focus-visible:` classes (like `focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded`) to ensure they are accessible. For header navigation links, wrap them in `<nav>` and add `aria-current="page"` to the active route.
