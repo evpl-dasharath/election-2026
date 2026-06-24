@@ -1,0 +1,3 @@
+## 2023-10-27 - Semantic Elements and Focus States
+**Learning:** In React/Tailwind, replacing non-semantic `<div onClick>` and `<span onClick>` with `<button onClick>` allows native keyboard access without manually managing `tabIndex` and `onKeyDown`. Moreover, utilizing `aria-label` provides necessary context to screen readers for icon-only or stylized logomarks, and `aria-current="page"` explicitly identifies active navigation links.
+**Action:** Always favor `<button>` over `<div>` or `<span>` for clickable elements, and use Tailwind's `focus-visible:` utilities instead of generic `focus:` to ensure focus rings only appear during keyboard navigation.
