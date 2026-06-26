@@ -1,0 +1,3 @@
+## 2026-06-26 - Composite UI Element Accessibility
+**Learning:** When building composite UI elements like search bars in this application, focus styles applied only to the inner input element create a disconnected visual experience, as the surrounding container styling (e.g. border and background) does not reflect the focus state. Furthermore, decorative icons often lack `aria-hidden` and inputs lack explicit `aria-label`, hindering screen reader users.
+**Action:** Use Tailwind's `focus-within:` utilities on the parent container of composite elements to indicate keyboard focus for the entire component. Ensure inner inputs have explicit `aria-label`s and decorative icons are marked with `aria-hidden="true"`.
