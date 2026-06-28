@@ -1,0 +1,3 @@
+## 2024-05-15 - Improve Navigation Semantic Structure and Accessibility
+**Learning:** The previous implementation used interactive `onClick` handlers on non-interactive elements (`div` for logo, `span` for navigation) without keyboard-accessible focus states or semantic meaning for screen readers. Using these creates a poor UX, particularly for keyboard users, as the elements cannot be focused using Tab.
+**Action:** Replaced `div` and `span` navigation tags with semantic `<button>` elements, added `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 rounded` for clear keyboard focus indicators without impacting mouse users, and added `aria-current="page"` to the active tab to convey the current context to screen readers.
