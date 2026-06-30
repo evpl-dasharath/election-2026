@@ -1,0 +1,3 @@
+## 2026-06-30 - Interactive Navigation Elements
+**Learning:** Found a pattern where interactive navigational elements (like header logos and nav links) were built using `div` and `span` tags with `onClick` handlers. While visually functional for mouse users, these elements are inaccessible to keyboard and screen reader users by default.
+**Action:** Always replace pseudo-buttons (`div`/`span` with `onClick`) with semantic `<button>` or `<a>` elements when they trigger navigation or state changes. Ensure they have clear `focus-visible` styles to support keyboard navigation.
