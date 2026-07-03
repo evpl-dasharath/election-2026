@@ -1,0 +1,3 @@
+## 2026-07-03 - Focus-Within for Composite UI Search Bars
+**Learning:** For composite search inputs where the wrapper `div` acts as the visual search bar (containing an icon and the actual input), regular `focus:` utilities on the input don't highlight the whole component. Keyboard users lose track of focus, and screen readers lack context if the icon isn't hidden and the input isn't labeled.
+**Action:** Use Tailwind's `focus-within:ring-2 focus-within:ring-[color]` on the parent container. Add `aria-hidden="true"` to decorative icons and `aria-label` to the input to ensure it's accessible to screen readers.
