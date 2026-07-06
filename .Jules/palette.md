@@ -1,0 +1,3 @@
+## 2026-07-06 - [Use semantic buttons for navigation links with custom click handlers]
+**Learning:** In the election dashboard header, generic `<span>` and `<div>` elements with `onClick` handlers were being used for main navigation and logo clicks, making them inaccessible to keyboard and screen reader users since they don't receive focus natively. Screen reader users would also miss out on context like `aria-current`.
+**Action:** Always replace generic `div` or `span` tags with semantic `<button>` tags (or `<a>` where appropriate) when attaching `onClick` handlers, ensuring `focus-visible` utility classes are added for clear keyboard navigation states and applying `aria-label` or `aria-current` to provide proper context to screen readers.
