@@ -1,0 +1,3 @@
+## 2026-07-07 - Semantic Navigation in Headers
+**Learning:** React routers and custom navigations often fall back to using `onClick` on `<div>` or `<span>` tags. The application used `<div>` and `<span>` for logo and header navigation without proper focus rings, making keyboard accessibility impossible. Adding basic Tailwind focus rings (`focus-visible:ring-2`) and proper semantic elements (`<button>`) instantly fixes the keyboard tab flow and screen reader interaction.
+**Action:** When inspecting navigation components, look for custom event handlers on non-semantic tags and always convert them to buttons or links along with applying the `focus-visible:` pseudo-class for accessible interaction states.
